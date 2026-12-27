@@ -1,0 +1,176 @@
+/* ---------- Theme: change colors and fonts here ---------- */
+:root {
+  --rose: #B36D6B;
+  --sage: #B5CFC1;
+  --pine: #325D59;
+
+  /* Supporting shades that keep text readable on the three colors */
+  --ink: #0A1211;
+  --mist: #F2F7F4;
+
+  --display: "Gabarito", "Trebuchet MS", sans-serif;
+  --body: "Literata", Georgia, serif;
+
+  --corner: clamp(7rem, 20vw, 15rem); /* the big round corner on pictures */
+}
+
+@font-face {
+  font-family: "Gabarito";
+  src: url("fonts/gabarito.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("fonts/literata.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+/* ---------- Basics ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--ink);
+  font: 400 1.125rem/1.65 var(--body);
+}
+h1, h2, h3, h4, p, ul { margin: 0; }
+h1, h2, h3, h4 { font-family: var(--display); line-height: 1.1; text-wrap: balance; }
+h2 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 700; letter-spacing: -0.02em; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.wrap { width: min(100% - 3rem, 70rem); margin-inline: auto; }
+
+/* ---------- About ---------- */
+.about { background: var(--sage); }
+.nav {
+  display: flex;
+  gap: 2rem;
+  padding-block: 1.5rem;
+  font: 600 1.0625rem var(--display);
+}
+.nav a { text-decoration: none; padding-block: 0.25rem; }
+.nav a:hover { text-decoration: underline; }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+  padding-block: 3rem 6rem;
+}
+.about h1 {
+  font-size: clamp(3rem, 8vw, 5.75rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.75rem;
+}
+.about-text p { max-width: 34rem; }
+.about-text p + p { margin-top: 1rem; }
+.about-art { width: 100%; border-top-left-radius: var(--corner); }
+
+/* ---------- Resume ---------- */
+.resume { padding-block: 6rem; }
+.resume-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3.5rem;
+}
+.resume h2, .resume h3 { color: var(--rose); }
+.button {
+  display: inline-block;
+  padding: 0.9rem 1.75rem;
+  border-radius: 0 1.75rem 0 0;
+  background: var(--pine);
+  color: #fff;
+  font: 600 1.0625rem var(--display);
+  text-decoration: none;
+}
+.button:hover { background: var(--ink); }
+.button-outline { background: none; color: var(--pine); box-shadow: inset 0 0 0 2px var(--pine); }
+.button-outline:hover { color: #fff; box-shadow: none; }
+.buttons { display: flex; flex-wrap: wrap; gap: 1rem; }
+.button:focus-visible { outline-color: var(--ink); }
+.resume-part {
+  display: grid;
+  grid-template-columns: 1fr 2.6fr;
+  gap: 1rem 2rem;
+}
+.resume-part + .resume-part { margin-top: 3.5rem; }
+.resume h3 { font-size: 1.625rem; }
+.resume-part > div { max-width: 42rem; }
+.entry + .entry { margin-top: 2.25rem; }
+.entry h4 { font-size: 1.375rem; }
+.entry .dates { color: var(--pine); font-style: normal; margin-block: 0.25rem 0.5rem; }
+.entry ul { padding-left: 1.2rem; }
+.entry li::marker { color: var(--rose); }
+
+/* ---------- Publications ---------- */
+.publications { background: var(--sage); padding-block: 6rem; }
+.publications ul { list-style: none; padding: 0; margin-top: 3rem; }
+.publications li { max-width: 50rem; }
+.publications li + li { margin-top: 2.5rem; }
+.publications h3 { font-size: 1.625rem; line-height: 1.2; margin-bottom: 0.5rem; }
+.publications h3 a { text-decoration-thickness: 2px; }
+.publications h3 a:hover { text-decoration-thickness: 4px; }
+
+/* ---------- Projects ---------- */
+.projects { background: var(--pine); color: #fff; padding-block: 6rem; }
+.projects-intro { margin-block: 0.75rem 3.5rem; }
+.project {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: end;
+}
+.project + .project { margin-top: 5rem; }
+.project h3 { font-size: clamp(1.875rem, 4vw, 2.625rem); margin-bottom: 0.75rem; }
+.project h3 a { text-decoration: none; }
+.project h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* Pictures have one big round corner that opens up when pointed at */
+.project-image { display: block; overflow: hidden; border-radius: 0 var(--corner) 0 0; }
+.project-image img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.project-image:hover, .project-image:focus-visible { border-radius: 0; }
+
+/* Every second project flips sides */
+.project:nth-of-type(even) { grid-template-columns: 1fr 1.6fr; }
+.project:nth-of-type(even) .project-image { order: 2; border-radius: var(--corner) 0 0 0; }
+.project:nth-of-type(even) .project-image:hover,
+.project:nth-of-type(even) .project-image:focus-visible { border-radius: 0; }
+
+/* ---------- Contact ---------- */
+.footer { background: var(--rose); color: var(--ink); padding-block: 3rem; }
+.footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 3rem; justify-content: space-between; align-items: center; }
+.footer p { font: 700 1.625rem/1.2 var(--display); }
+.footer ul { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding: 0; list-style: none; }
+
+/* ---------- Individual project pages ---------- */
+.project-page { padding-block: 3rem 6rem; }
+.project-page h1 { color: var(--rose); font-size: clamp(2.5rem, 7vw, 4.5rem); letter-spacing: -0.02em; margin-block: 2.5rem 1.25rem; }
+.project-page p { max-width: 42rem; }
+.project-page img { width: 100%; margin-block: 2.5rem; border-top-right-radius: var(--corner); }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 48rem) {
+  .about-grid, .resume-part,
+  .project, .project:nth-of-type(even) { grid-template-columns: 1fr; }
+  .project:nth-of-type(even) .project-image { order: 0; }
+  .about-grid { padding-block: 2rem 4rem; }
+  .resume, .publications, .projects { padding-block: 4rem; }
+  .nav { gap: 1.25rem; font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-image { transition: border-radius 0.35s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
