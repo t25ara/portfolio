@@ -110,8 +110,8 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .resume-part p + p { margin-top: 0.75rem; }
 .entry .dates + p { margin-top: 0; }
 .entry + .entry { margin-top: 2.25rem; }
-.entry h4 { font-size: 1.375rem; color: var(--pine); } /* job titles and degrees */
-.entry .dates { color: var(--pine); font-style: normal; margin-block: 0.25rem 0.5rem; }
+.entry h4 { font-size: 1.375rem; color: var(--ink); } /* job titles and degrees */
+.entry .dates { color: var(--ink); font-style: normal; margin-block: 0.25rem 0.5rem; }
 .entry ul { padding-left: 1.2rem; }
 .entry li::marker { color: var(--rose); }
 
