@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prostate Cancer Subtypes and Progression-Free Survival | Tara Hosseini</title>
   <link rel="stylesheet" href="../../style.css">
-  <style>
-    .project-page figure { margin: 2rem 0; }
-    .project-page figure img { display: block; width: 100%; height: auto; }
-    .project-page figcaption { margin-top: 0.5rem; font-size: 0.9rem; }
-    .report-frame { display: block; width: 100%; height: 80vh; border: 1px solid #ccc; background: #fff; }
-  </style>
+<style>
+  .project-page { font-size: 1rem; }                                       /* body text */
+  .project-page h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); }             /* title */
+  .project-page h2 { font-size: 1.375rem; margin: 2.25rem 0 0.5rem; }      /* subheadings */
+  .project-page p + p { margin-top: 1rem; }                                /* space between paragraphs */
+  .report-frame { display: block; width: 100%; height: 80vh; margin-top: 1.5rem; border: 1px solid #ccc; background: #fff; }
+</style>
 </head>
 <body>
   <!-- Keep index.html, WCDT_report209.html and survival-curves.png together in this folder. -->
@@ -27,11 +28,6 @@
     <h2>How it turned out</h2>
     <p>Before adjustment, patients with AR-/NE- tumors had nearly six times the hazard of progression of the AR+/NE- reference group (HR 5.73, 95% CI 2.83–11.6). Only one AR-/NE- patient had complete clinical data, so that group could not be included in the adjusted model.</p>
     <p>Among the other four subtypes, none was significantly associated with progression after adjustment. The strongest predictors were markers of disease burden: visceral metastases (HR 2.74), higher ALP (HR 2.35 per log unit) and lower hemoglobin (HR 0.75 per unit increase). The two NE-positive subtypes trended toward worse outcomes, but with only four and five patients in those groups, a larger study is needed to confirm it.</p>
-
-    <figure>
-      <img src="survival-curves.png" alt="Kaplan-Meier curves for five molecular subtypes over 100 months. The AR-/NE- curve falls fastest; the AR+/NE- and ARL/NE- curves decline more slowly. Log-rank p is less than 0.0001." width="1920" height="1536">
-      <figcaption>Kaplan-Meier curves by molecular subtype in 175 patients (log-rank p &lt; 0.0001).</figcaption>
-    </figure>
 
     <h2>Full report</h2>
     <p><a href="WCDT_report209.html" target="_blank" rel="noopener">Open the full report in a new tab</a></p>
