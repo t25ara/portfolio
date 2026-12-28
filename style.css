@@ -83,7 +83,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
   justify-content: space-between;
   margin-bottom: 3.5rem;
 }
-.resume h2, .resume h3 { color: var(--rose); }
+.resume h2, .resume h3 { color: var(--pine); }
 .button {
   display: inline-block;
   padding: 0.9rem 1.75rem;
